@@ -1,5 +1,5 @@
 import React from "react";
-import { useGuess } from "../../hooks/use-guess";
+import { useGuess } from "../../hooks";
 
 function GuessInput() {
   const { guess, setGuess, resetGuess } = useGuess();
