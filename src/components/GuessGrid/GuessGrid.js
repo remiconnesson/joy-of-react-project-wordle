@@ -4,9 +4,9 @@ import { range } from "../../utils";
 
 const Guess = ({ guess }) => {
   return (
-    <p class="guess">
+    <p className="guess">
       {guess.checkResult.map((result) => (
-        <span class={`cell ${result.status}`}>{result.letter}</span>
+        <span className={`cell ${result.status}`}>{result.letter}</span>
       ))}
     </p>
   );
@@ -14,13 +14,17 @@ const Guess = ({ guess }) => {
 
 const EmptyGuess = () => {
   return (
-    <p class="guess" key={crypto.randomUUID()}>
-      {range(5).map(() => (
-        <span class="cell"> </span>
+    <p className="guess">
+      {range(5).map((index) => (
+        <span className="cell" key={index}> </span>
       ))}
     </p>
   );
 };
+
+const sixEmptyGuesses = range(6).map(() => (
+  <EmptyGuess key={crypto.randomUUID()} />
+));
 
 function GuessGrid({ guesses }) {
   const upToLastSixGuesses = guesses.slice(-6);
@@ -28,13 +32,11 @@ function GuessGrid({ guesses }) {
   const nEmptyGuesses = 6 - upToLastSixGuesses.length;
 
   return (
-    <div class="guess-results">
+    <div className="guess-results">
       {upToLastSixGuesses.map((guess) => (
         <Guess guess={guess} key={guess.uuid} />
       ))}
-      {range(nEmptyGuesses).map(() => (
-        <EmptyGuess />
-      ))}
+      {sixEmptyGuesses.slice(6 - nEmptyGuesses, 6)}
     </div>
   );
 }

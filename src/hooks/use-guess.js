@@ -1,5 +1,5 @@
 import React from "react";
-import { checkGuess } from "../game-helpers";
+import { checkGuess, isCorrectGuess } from "../game-helpers";
 
 const formatGuess = (value) => {
   return value.toUpperCase();
@@ -11,6 +11,7 @@ class Guess {
     this.value = formatGuess(value);
     this.#uuid = crypto.randomUUID();
     this.checkResult = checkResult;
+    this.isCorrect = isCorrectGuess(this.checkResult);
   }
 
   #uuid;

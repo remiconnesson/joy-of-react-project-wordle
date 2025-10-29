@@ -8,17 +8,30 @@ function GuessInput({ guess, setGuess, resetGuess, addNewGuess }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} class="guess-input-wrapper">
-      <label for="guess-input">Enter guess:</label>
+    <form onSubmit={handleSubmit} className="guess-input-wrapper">
+      <label htmlFor="guess-input">Enter guess:</label>
       <input
         required
         pattern="[A-Z]{5}"
         value={guess}
         onChange={(event) => setGuess(event.target.value)}
-        autocomplete="off"
+        autoComplete="off"
         id="guess-input"
         type="text"
       />
+    </form>
+  );
+}
+
+export function DisabledGuessInput({ guess }) {
+  const handleSubmit = (event) => {
+    event.preventDefault();
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="guess-input-wrapper">
+      <label htmlFor="guess-input">Enter guess:</label>
+      <input disabled id="guess-input" type="text" value={guess} />
     </form>
   );
 }

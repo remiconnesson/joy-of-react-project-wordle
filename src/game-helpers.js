@@ -3,6 +3,10 @@
  * solving algorithm!
  */
 
+export function isCorrectGuess(checkGuessResult) {
+  return checkGuessResult.every((result) => result.status === "correct");
+}
+
 export function checkGuess(guess, answer) {
   // This constant is a placeholder that indicates we've successfully
   // dealt with this character (it's correct, or misplaced).
