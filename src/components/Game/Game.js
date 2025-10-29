@@ -6,6 +6,7 @@ import GuessInput from "../GuessInput";
 import GuessResults from "../GuessResults";
 import GuessGrid from "../GuessGrid";
 import { useGuess } from "../../hooks";
+import { NUM_OF_GUESSES_ALLOWED } from "../../constants";
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -14,6 +15,15 @@ console.info({ answer });
 
 function Game() {
   const { guess, setGuess, resetGuess, guesses, addNewGuess } = useGuess();
+
+  if (guesses.length >= NUM_OF_GUESSES_ALLOWED) {
+    return (
+      <>
+        <GuessGrid guesses={guesses} />
+        <p>You lost!</p>
+      </>
+    );
+  }
 
   return (
     <>
