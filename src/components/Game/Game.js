@@ -4,6 +4,7 @@ import { sample } from "../../utils";
 import { WORDS } from "../../data";
 import GuessInput from "../GuessInput";
 import GuessResults from "../GuessResults";
+import GuessGrid from "../GuessGrid";
 import { useGuess } from "../../hooks";
 
 // Pick a random word on every pageload.
@@ -16,6 +17,7 @@ function Game() {
 
   return (
     <>
+      <GuessGrid guesses={guesses} />
       <GuessInput
         guess={guess}
         setGuess={setGuess}
