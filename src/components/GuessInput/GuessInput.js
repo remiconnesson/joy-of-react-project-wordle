@@ -1,9 +1,9 @@
 import React from "react";
 
-function GuessInput({ guess, setGuess, resetGuess }) {
+function GuessInput({ guess, setGuess, resetGuess, addNewGuess }) {
   const handleSubmit = (event) => {
     event.preventDefault();
-    console.log(guess);
+    addNewGuess(guess);
     resetGuess();
   };
 
