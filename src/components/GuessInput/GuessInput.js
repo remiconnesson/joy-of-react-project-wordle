@@ -8,8 +8,14 @@ function GuessInput() {
     _setGuess(value.toUpperCase());
   };
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    console.log(guess);
+    setGuess("");
+  };
+
   return (
-    <form class="guess-input-wrapper">
+    <form onSubmit={handleSubmit} class="guess-input-wrapper">
       <label for="guess-input">Enter guess:</label>
       <input
         required
