@@ -3,12 +3,10 @@ import React from "react";
 import { range } from "../../utils";
 
 const Guess = ({ guess }) => {
-  if (guess.length !== 5) throw new Error("Guess must be 5 letters long");
-
   return (
     <p class="guess">
-      {guess.split("").map((letter) => (
-        <span class="cell">{letter}</span>
+      {guess.checkResult.map((result) => (
+        <span class={`cell ${result.status}`}>{result.letter}</span>
       ))}
     </p>
   );
@@ -32,7 +30,7 @@ function GuessGrid({ guesses }) {
   return (
     <div class="guess-results">
       {upToLastSixGuesses.map((guess) => (
-        <Guess guess={guess.value} key={guess.uuid} />
+        <Guess guess={guess} key={guess.uuid} />
       ))}
       {range(nEmptyGuesses).map(() => (
         <EmptyGuess />

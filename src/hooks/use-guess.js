@@ -1,13 +1,16 @@
 import React from "react";
+import { checkGuess } from "../game-helpers";
 
 const formatGuess = (value) => {
   return value.toUpperCase();
 };
 
 class Guess {
-  constructor(value) {
+  constructor(value, checkResult) {
+    if (value.length !== 5) throw new Error("Guess must be 5 letters long");
     this.value = formatGuess(value);
     this.#uuid = crypto.randomUUID();
+    this.checkResult = checkResult;
   }
 
   #uuid;
@@ -17,7 +20,7 @@ class Guess {
   }
 }
 
-export const useGuess = () => {
+export const useGuess = (answer) => {
   const [guess, _setGuess] = React.useState("");
   const [guesses, _setGuesses] = React.useState([]);
 
@@ -31,7 +34,7 @@ export const useGuess = () => {
   };
 
   const addNewGuess = (value) => {
-    const newGuess = new Guess(value);
+    const newGuess = new Guess(value, checkGuess(value, answer));
     _setGuesses([...guesses, newGuess]);
   };
 

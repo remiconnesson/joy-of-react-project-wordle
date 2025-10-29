@@ -14,7 +14,8 @@ const answer = sample(WORDS);
 console.info({ answer });
 
 function Game() {
-  const { guess, setGuess, resetGuess, guesses, addNewGuess } = useGuess();
+  const { guess, setGuess, resetGuess, guesses, addNewGuess } =
+    useGuess(answer);
 
   if (guesses.length >= NUM_OF_GUESSES_ALLOWED) {
     return (
