@@ -1,17 +1,13 @@
 import React from "react";
+import { useGuess } from "../../hooks/use-guess";
 
 function GuessInput() {
-  const [guess, _setGuess] = React.useState("");
-
-  const setGuess = (value) => {
-    if (value.length > 5) return;
-    _setGuess(value.toUpperCase());
-  };
+  const { guess, setGuess, resetGuess } = useGuess();
 
   const handleSubmit = (event) => {
     event.preventDefault();
     console.log(guess);
-    setGuess("");
+    resetGuess();
   };
 
   return (
