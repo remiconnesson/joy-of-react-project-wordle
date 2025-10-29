@@ -23,17 +23,4 @@ function GuessInput({ guess, setGuess, resetGuess, addNewGuess }) {
   );
 }
 
-export function DisabledGuessInput({ guess }) {
-  const handleSubmit = (event) => {
-    event.preventDefault();
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="guess-input-wrapper">
-      <label htmlFor="guess-input">Enter guess:</label>
-      <input disabled id="guess-input" type="text" value={guess} />
-    </form>
-  );
-}
-
 export default GuessInput;

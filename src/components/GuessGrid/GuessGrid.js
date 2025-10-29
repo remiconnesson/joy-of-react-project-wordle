@@ -16,7 +16,9 @@ const EmptyGuess = () => {
   return (
     <p className="guess">
       {range(5).map((index) => (
-        <span className="cell" key={index}> </span>
+        <span className="cell" key={index}>
+          {" "}
+        </span>
       ))}
     </p>
   );
@@ -28,7 +30,6 @@ const sixEmptyGuesses = range(6).map(() => (
 
 function GuessGrid({ guesses }) {
   const upToLastSixGuesses = guesses.slice(-6);
-  console.log(upToLastSixGuesses);
   const nEmptyGuesses = 6 - upToLastSixGuesses.length;
 
   return (
