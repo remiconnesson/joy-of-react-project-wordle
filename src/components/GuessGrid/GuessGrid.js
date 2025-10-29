@@ -5,8 +5,8 @@ import { range } from "../../utils";
 const Guess = ({ guess }) => {
   return (
     <p className="guess">
-      {guess.checkResult.map((result) => (
-        <span className={`cell ${result.status}`}>{result.letter}</span>
+      {guess.checkResult.map((result, index) => (
+        <span className={`cell ${result.status}`} key={index}>{result.letter}</span>
       ))}
     </p>
   );
